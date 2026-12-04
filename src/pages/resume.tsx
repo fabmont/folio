@@ -26,15 +26,15 @@ export default function Resume() {
           <a
             href={`/resume/${fileName}`}
             download={fileName}
-            className="inline-flex min-h-11 items-center rounded-full bg-ink px-4 py-2 text-center text-sm font-semibold text-paper transition-colors hover:bg-olive sm:px-5"
+            className="inline-flex min-h-11 items-center rounded-full bg-ink px-4 py-2 text-center text-sm font-semibold text-button-text transition-colors hover:bg-accent-strong hover:text-on-accent sm:px-5"
           >
             {t('resume.download')}
           </a>
         </div>
-        <article aria-label={t('resume.title')} className="resume-paper mx-auto max-w-204 border border-rule bg-white px-5 py-8 sm:px-12 sm:py-12">
+        <article aria-label={t('resume.title')} className="resume-paper mx-auto max-w-204 border border-rule bg-surface px-5 py-8 sm:px-12 sm:py-12">
           <header data-reading-anchor className="border-b border-rule pb-5">
             <h2 className="font-serif text-[clamp(2.5rem,7vw,4rem)] leading-none tracking-[-0.025em]">Fabrício Monteiro</h2>
-            <p className="mt-3 font-semibold text-olive">{t('resume.role')}</p>
+            <p className="mt-3 font-semibold text-accent-strong">{t('resume.role')}</p>
             <address className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm break-all text-body not-italic">
               <span>{resume.location}</span>
               <a className="contact-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
@@ -57,7 +57,7 @@ export default function Resume() {
                     <CareerDates period={entry} />
                   </div>
                   <p className="mt-1 text-sm text-body">{entry.role}</p>
-                  <ul className="mt-2 list-disc space-y-1 ps-5 text-body marker:text-olive">
+                  <ul className="mt-2 list-disc space-y-1 ps-5 text-body marker:text-accent">
                     {resume.details[entry.id].map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
                 </section>

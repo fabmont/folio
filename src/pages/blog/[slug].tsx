@@ -33,7 +33,7 @@ export default function BlogPost({ post }: InferGetStaticPropsType<typeof getSta
         {post.coverImage && <meta property="og:image" content={new URL(post.coverImage, siteUrl).href} />}
       </Head>
       <div data-reading-anchor className="folio-reading pt-12 sm:pt-16">
-        <Link href="/blog" className="text-sm font-semibold text-olive underline underline-offset-4">
+        <Link href="/blog" className="text-sm font-semibold text-accent-strong underline underline-offset-4">
           {t('blog.back')}
         </Link>
         <article lang="en" className="mt-7">
@@ -46,7 +46,7 @@ export default function BlogPost({ post }: InferGetStaticPropsType<typeof getSta
             </p>
           </header>
           {post.coverImage && (
-            <div className="relative mt-8 aspect-[2.5/1] overflow-hidden rounded-xl bg-olive-wash">
+            <div className="relative mt-8 aspect-[2.5/1] overflow-hidden rounded-xl bg-accent-wash">
               <Image
                 src={post.coverImage}
                 alt=""

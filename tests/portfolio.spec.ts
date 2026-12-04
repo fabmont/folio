@@ -1,5 +1,22 @@
 import { expect, test } from '@playwright/test';
 
+test('starts with the system theme on each visit and keeps manual selection during navigation', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('link', { name: 'Resume', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
 test('switches the homepage language in place and defaults to English on reload', async ({ page }) => {
   await page.goto('/');
 
@@ -59,7 +76,7 @@ test('reads an existing Markdown post while keeping the selected site language',
 
 test('downloads a different résumé PDF for each language', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Résumé', exact: true }).click();
+  await page.getByRole('link', { name: 'Resume', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
 
   const english = page.getByRole('link', { name: 'Download English PDF' });

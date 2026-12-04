@@ -8,10 +8,9 @@ colors:
   body: "#45453F"
   muted: "#625F56"
   rule: "#D4D1C7"
-  olive: "#42562D"
-  olive-wash: "#E7EADB"
-  focus: "#506E2A"
-  accent-on-dark: "#A9D967"
+  accent: "#C8423A"
+  accent-strong: "#9F2E28"
+  accent-wash: "#F3E1DD"
 typography:
   name:
     fontFamily: "Instrument Serif, Georgia, serif"
@@ -53,8 +52,10 @@ spacing:
 
 <!-- impeccable:design-map -->
 Name: Fabrício Monteiro Portfolio
-Colors: warm paper and ink for reading, olive for interaction, white for the résumé, and ink with a light accent for contact.
+Colors: warm paper and ink for reading, red #C8423A for interaction, and deeper red for text on light backgrounds. Dark mode uses warm charcoal surfaces, light ink, and brighter red accents for contrast. Each page load starts with the system preference; a visitor can change it while browsing.
 Fonts: Instrument Serif for display and section headings, Instrument Sans for body text, navigation, and dates.
 Layout: 20 px side gutters, a 40 rem reading column, and a 60 rem frame for navigation and selected work.
+Contact: a prominent email link and a ruled social link row on paper. The email comes first when the columns stack.
 Motion: One project contribution at a time. Open beside the list from 800 px and inline on narrower screens. Reveal the same content immediately with reduced motion.
+Hover: moving the pointer sweeps a broad wave through nearby list rules in the direction of travel. The ends stay fixed and the rules settle at rest, even while a row is hovered. With reduced motion, rules stay straight and change color. Mouse hover on links and list rows plays a brief tick after the visitor interacts with the page.
 Full: .impeccable/design-full.md (archived Framer prototype reference).

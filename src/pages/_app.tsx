@@ -1,6 +1,8 @@
 import type { AppProps } from 'next/app';
 import { useState } from 'react';
 import { I18nextProvider } from 'react-i18next';
+import { ThemeProvider } from 'next-themes';
+import { HoverSound } from '../components/hover-sound';
 import { SiteLayout } from '../components/site-layout';
 import { createPortfolioI18n } from '../i18n';
 import '../styles/globals.css';
@@ -10,9 +12,12 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <I18nextProvider i18n={i18n}>
-      <SiteLayout>
-        <Component {...pageProps} />
-      </SiteLayout>
+      <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
+        <HoverSound />
+        <SiteLayout>
+          <Component {...pageProps} />
+        </SiteLayout>
+      </ThemeProvider>
     </I18nextProvider>
   );
 }
