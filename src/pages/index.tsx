@@ -2,10 +2,9 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { CareerHistory } from '../components/career-history';
 import { HoverList } from '../components/hover-list';
-import { SelectedWork } from '../components/selected-work';
 import { getPortfolioContent } from '../content/portfolio';
 import { usePortfolioTranslation } from '../i18n';
-import portrait from '../../public/fabricio-monteiro.jpg';
+import portrait from '../../public/fabricio-monteiro.webp';
 
 export default function Home() {
   const { t, language } = usePortfolioTranslation();
@@ -34,13 +33,17 @@ export default function Home() {
               {t('home.role')}
             </p>
           </div>
-          <Image
-            src={portrait}
-            alt={t('home.portrait')}
-            sizes="(min-width: 640px) 144px, 80px"
-            className="mt-1 size-20 rounded-2xl object-cover sm:mt-2 sm:size-36"
-            preload
-          />
+          <div className="relative mt-1 size-20 overflow-hidden rounded-2xl sm:mt-2 sm:size-40">
+            <Image
+              src={portrait}
+              alt={t('home.portrait')}
+              sizes="(min-width: 640px) 144px, 80px"
+              fill
+              className="scale-130 object-cover"
+              preload
+              draggable={false}
+            />
+          </div>
         </div>
         <div className="mt-7 max-w-[53ch] space-y-3 text-base leading-relaxed text-body sm:text-lg">
           <p>{t('home.intro')}</p>
