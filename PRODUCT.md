@@ -20,11 +20,11 @@ Open: explore frontend engineering with full-stack range across product interfac
 
 ## Capabilities and Constraints
 
-The site is bilingual in English and Brazilian Portuguese. The résumé belongs inside the site as a readable, paper-like page that opens in the selected site language, offers a language switch, and downloads the matching supplied PDF. No phone number is published. The V1 prototype leaves the Flieber work highlight out pending verified specifics. Project metrics and outcomes are not approved for use.
+The site is bilingual in English and Brazilian Portuguese. The résumé belongs inside the site as a readable, paper-like page that opens in the selected site language, offers a language switch, and downloads the matching supplied PDF. No phone number is published. The Flieber rebuild is the lead work highlight. Keep project metrics and outcomes out of the portfolio copy.
 
 ## Evidence on Hand
 
-The repository contains older career content, a profile image, blog posts, and social links. See `docs/design/REDESIGN_BRIEF.md` for confirmed goals and constraints. English and Portuguese résumé PDFs have not yet been supplied. Verified details for the Flieber rebuild are pending.
+The English and Brazilian Portuguese résumés are the source for career dates, roles, and the Flieber rebuild. The repository also contains a portrait, blog posts, and social links. See `docs/design/REDESIGN_BRIEF.md` for confirmed goals and constraints.
 
 ## Product Principles
 

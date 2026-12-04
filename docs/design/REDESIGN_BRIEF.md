@@ -28,7 +28,7 @@ Showcase Fabrício Monteiro as a person and software engineer. Help any visitor,
 - The page should open in the site's current language and provide an English/Portuguese switch.
 - The primary action is one download button. It should download the supplied PDF matching the selected résumé language.
 - Keep the visual treatment consistent with the website rather than exposing the browser's native PDF viewer chrome.
-- The user has English and Portuguese résumé PDFs; the files still need to be supplied to the project.
+- The supplied English and Brazilian Portuguese résumé PDFs provide the download files and the source for the readable résumé. The site copies omit the phone number.
 
 ## Content direction
 

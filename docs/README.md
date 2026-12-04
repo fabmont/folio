@@ -5,6 +5,7 @@ Keep durable project context and handoff material under `docs/`, grouped by topi
 ## Current documents
 
 - [Portfolio redesign brief](design/REDESIGN_BRIEF.md) — goals, confirmed decisions, content direction, inspiration notes, and next steps.
+- [Portfolio redesign implementation plan](design/IMPLEMENTATION_PLAN.md) — homepage scope, build order, and review criteria.
 
 ## Organization
 

@@ -1,0 +1,296 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../assets/fonts/instrument-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../assets/fonts/instrument-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/instrument-serif-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/instrument-serif-400-latin-ext.woff2')
+    format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --color-paper: #f4f2ed;
+  --color-ink: #111111;
+  --color-body: #45453f;
+  --color-rule: #d4d1c7;
+  --color-accent: #a9d967;
+  --color-recent: #506e2a;
+  --color-olive: #42562d;
+  --color-olive-wash: #e7eadb;
+  --color-muted: #625f56;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+    scroll-padding-top: 7.25rem;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-recent);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+}
+
+@layer components {
+  .folio-wide {
+    width: min(100% - 2.5rem, 60rem);
+    margin-inline: auto;
+  }
+
+  .folio-reading {
+    width: min(100% - 2.5rem, 40rem);
+    margin-inline: auto;
+  }
+
+  .folio-section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 3.625rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .folio-page-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 7.5vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+
+  .resume-heading,
+  .article-body h2 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  .article-body {
+    color: var(--color-body);
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .article-body > * + * {
+    margin-block-start: 1.2em;
+  }
+
+  .article-body h2,
+  .article-body h3 {
+    color: var(--color-ink);
+  }
+
+  .article-body ul,
+  .article-body ol {
+    padding-inline-start: 1.5em;
+  }
+
+  .article-body ul { list-style: disc; }
+  .article-body ol { list-style: decimal; }
+
+  .article-body a,
+  .resume-paper address a {
+    color: var(--color-olive);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .resume-paper address a {
+    min-height: auto;
+  }
+
+  .nav-link,
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-underline-offset: 0.25em;
+  }
+
+  .nav-link:hover,
+  .contact-link {
+    text-decoration: underline;
+  }
+
+  .site-contact :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 20;
+    inset: 0.75rem auto auto 0.75rem;
+    padding: 0.625rem 0.875rem;
+    background: var(--color-paper);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  .project-button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .project-toggle {
+    position: relative;
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    color: var(--color-olive);
+  }
+
+  .project-toggle::before,
+  .project-toggle::after {
+    position: absolute;
+    width: 0.75rem;
+    height: 1px;
+    background: currentColor;
+    content: '';
+  }
+
+  .project-toggle::after {
+    transform: rotate(90deg);
+    transition: transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .project-button[aria-expanded='true'] .project-toggle::after {
+    transform: rotate(0deg);
+  }
+
+  .project-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 200ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      opacity 160ms ease-out, visibility 200ms;
+  }
+
+  .project-detail[aria-hidden='false'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .project-detail-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .project-detail-inner > div {
+    margin: 0.5rem 0 1rem;
+  }
+
+  @media (min-width: 800px) {
+    .project-list {
+      position: relative;
+      padding-inline-end: 43%;
+    }
+
+    .project-detail {
+      position: absolute;
+      inset: 0 0 auto auto;
+      display: block;
+      width: 39%;
+      transform: translateY(0.375rem);
+      transition: transform 200ms cubic-bezier(0.2, 0.75, 0.25, 1),
+        opacity 160ms ease-out, visibility 200ms;
+      pointer-events: none;
+    }
+
+    .project-detail[aria-hidden='false'] {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .project-detail-inner > div {
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-detail,
+    .project-toggle::after {
+      transition: none;
+    }
+  }
+}
+
+@media print {
+  .skip-link,
+  .no-print {
+    display: none;
+  }
+
+  .resume-shell,
+  .resume-paper {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border: 0;
+  }
+
+  .resume-job {
+    break-inside: avoid;
+  }
+}

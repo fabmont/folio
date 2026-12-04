@@ -1,91 +1,60 @@
 import Head from 'next/head';
+import Image from 'next/image';
+import { CareerHistory } from '../components/career-history';
+import { SelectedWork } from '../components/selected-work';
+import { getPortfolioContent } from '../content/portfolio';
+import { usePortfolioTranslation } from '../i18n';
+import portrait from '../../public/fabricio-monteiro.jpg';
 
 export default function Home() {
+  const { t, language } = usePortfolioTranslation();
+  const { experience, projects, skills } = getPortfolioContent(language);
+
   return (
     <>
       <Head>
-        <title>Folio · Redesign in progress</title>
-        <meta
-          name="description"
-          content="A minimal running check for the Folio redesign."
-        />
+        <title>{t('home.title')}</title>
+        <meta name="description" content={t('home.intro')} />
       </Head>
-      <main className="page">
-        <div className="card">
-          <span className="eyebrow">FOLIO · REDESIGN</span>
-          <h1>It’s running.</h1>
-          <p>
-            This is a clean starting point for the new portfolio. The old pages
-            and Chakra UI have been removed.
-          </p>
-          <span className="status">
-            <span className="dot" aria-hidden="true" /> Next.js is ready
-          </span>
+      <section id="intro" data-reading-anchor className="folio-reading py-13 sm:py-17">
+        <div className="grid max-w-138 grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:gap-10">
+          <div>
+            <h1 className="font-serif text-[clamp(2.75rem,8vw,5.75rem)] leading-[0.9] tracking-[-0.035em]">
+              Fabrício<br />Monteiro
+            </h1>
+            <p className="mt-4 text-sm font-semibold text-olive sm:text-base">{t('home.role')}</p>
+          </div>
+          <Image
+            src={portrait}
+            alt={t('home.portrait')}
+            sizes="(min-width: 640px) 144px, 80px"
+            className="mt-1 size-20 rounded-2xl object-cover sm:mt-2 sm:size-36"
+            preload
+          />
         </div>
-        <style jsx>{`
-          :global(*) {
-            box-sizing: border-box;
-          }
-          :global(body) {
-            margin: 0;
-            background: #f5f3ee;
-            color: #171815;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-              BlinkMacSystemFont, "Segoe UI", sans-serif;
-          }
-          .page {
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-          }
-          .card {
-            width: min(100%, 620px);
-            padding: clamp(32px, 8vw, 72px);
-            border: 1px solid #e3e0d8;
-            border-radius: 20px;
-            background: #fffefa;
-            box-shadow: 0 24px 70px rgb(32 30 22 / 7%);
-          }
-          .eyebrow {
-            color: #60635b;
-            font-size: 12px;
-            font-weight: 650;
-            letter-spacing: 0.13em;
-          }
-          h1 {
-            margin: 28px 0 12px;
-            font-size: clamp(42px, 9vw, 68px);
-            letter-spacing: -0.065em;
-            line-height: 0.98;
-          }
-          p {
-            max-width: 38ch;
-            margin: 0;
-            color: #575950;
-            font-size: 17px;
-            line-height: 1.65;
-          }
-          .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-top: 32px;
-            padding: 10px 14px;
-            border-radius: 999px;
-            background: #edf2e5;
-            color: #354b28;
-            font-size: 13px;
-            font-weight: 600;
-          }
-          .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #5e8c3e;
-          }
-        `}</style>
-      </main>
+        <div className="mt-7 max-w-[53ch] space-y-3 text-base leading-relaxed text-body sm:text-lg">
+          <p>{t('home.intro')}</p>
+          <p>{t('home.personal')}</p>
+        </div>
+      </section>
+      <SelectedWork projects={projects} />
+
+      <section id="career" data-reading-anchor className="folio-reading mt-16 sm:mt-22">
+        <h2 className="folio-section-title">{t('home.career')}</h2>
+        <CareerHistory experience={experience} />
+      </section>
+
+      <section id="skills" data-reading-anchor className="folio-reading mt-16 sm:mt-22">
+        <h2 className="folio-section-title">{t('home.skills')}</h2>
+        <dl className="mt-7 border-t border-rule">
+          {skills.map(({ id, title, detail }) => (
+            <div key={id} className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[minmax(9rem,0.7fr)_1fr] sm:gap-5">
+              <dt className="font-semibold">{title}</dt>
+              <dd className="text-body">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </>
   );
 }
