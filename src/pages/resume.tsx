@@ -1,7 +1,6 @@
 import Head from 'next/head';
-import { CareerDates } from '../components/career-history';
+import { contactEmail, linkedInUrl, siteUrl } from '../content/site';
 import { getPortfolioContent } from '../content/portfolio';
-import { contactEmail, linkedInUrl } from '../content/site';
 import { usePortfolioTranslation } from '../i18n';
 
 const pdfFiles = {
@@ -9,9 +8,14 @@ const pdfFiles = {
   'pt-BR': 'fabricio-monteiro-pt-br.pdf',
 };
 
+function formatResumeDate(value: string) {
+  const [year, month] = value.split('-');
+  return `${month}/${year}`;
+}
+
 export default function Resume() {
   const { t, language } = usePortfolioTranslation();
-  const { experience, profile, resume } = getPortfolioContent(language);
+  const { profile, resume } = getPortfolioContent(language);
   const fileName = pdfFiles[language];
 
   return (
@@ -31,7 +35,10 @@ export default function Resume() {
             {t('resume.download')}
           </a>
         </div>
-        <article aria-label={t('resume.title')} className="resume-paper mx-auto max-w-204 border border-rule bg-surface px-5 py-8 sm:px-12 sm:py-12">
+        <article
+          aria-label={t('resume.title')}
+          className="resume-paper mx-auto max-w-204 border border-rule bg-surface px-5 py-8 sm:px-12 sm:py-12"
+        >
           <header data-reading-anchor className="border-b border-rule pb-5">
             <h2 className="font-serif text-[clamp(2.5rem,7vw,4rem)] leading-none tracking-[-0.025em]">Fabrício Monteiro</h2>
             <p className="mt-3 font-semibold text-accent-strong">{t('resume.role')}</p>
@@ -39,39 +46,39 @@ export default function Resume() {
               <span>{resume.location}</span>
               <a className="contact-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
               <a className="contact-link" href={linkedInUrl}>LinkedIn</a>
+              <a className="contact-link" href={siteUrl}>{t('resume.website')}</a>
             </address>
           </header>
 
           <section data-reading-anchor className="mt-7">
-            <h2 className="resume-heading">{t('resume.summary')}</h2>
-            <p className="mt-2 text-body">{profile}</p>
+            <h2 className="resume-heading">{t('resume.skills')}</h2>
+            <ul className="mt-2 list-disc space-y-1 ps-5 text-body marker:text-accent">
+              {resume.skills.map(({ id, title, detail }) => (
+                <li key={id}><strong className="font-semibold text-ink">{title}:</strong> {detail}</li>
+              ))}
+            </ul>
           </section>
 
           <section data-reading-anchor className="mt-8">
             <h2 className="resume-heading">{t('resume.experience')}</h2>
             <div className="mt-4 space-y-5">
-              {experience.map((entry) => (
+              {resume.experience.map((entry) => (
                 <section key={entry.id} className="resume-job border-t border-rule pt-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <h3 className="font-semibold">{entry.name}</h3>
-                    <CareerDates period={entry} />
+                    <p className="tabular-nums text-muted text-sm">
+                      <time dateTime={`${entry.start}-01`}>{formatResumeDate(entry.start)}</time>
+                      {' - '}
+                      <time dateTime={`${entry.end}-01`}>{formatResumeDate(entry.end)}</time>
+                    </p>
                   </div>
                   <p className="mt-1 text-sm text-body">{entry.role}</p>
                   <ul className="mt-2 list-disc space-y-1 ps-5 text-body marker:text-accent">
-                    {resume.details[entry.id].map((detail) => <li key={detail}>{detail}</li>)}
+                    {entry.details.map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
                 </section>
               ))}
             </div>
-          </section>
-
-          <section data-reading-anchor className="mt-8 border-t border-rule pt-5">
-            <h2 className="resume-heading">{t('resume.skills')}</h2>
-            <ul className="mt-2 space-y-2 text-body">
-              {resume.skills.map(({ id, title, detail }) => (
-                <li key={id}><strong className="font-semibold text-ink">{title}</strong> · {detail}</li>
-              ))}
-            </ul>
           </section>
 
           <section data-reading-anchor className="mt-8 border-t border-rule pt-5">

@@ -48,38 +48,79 @@ const en = {
   resume: {
     location: 'Brasília, Brazil',
     skills: [
-      { id: 'frontend', title: 'Frontend', detail: 'React, TypeScript, JavaScript, React Native, Vue.js, Redux Toolkit, React Query, Chakra UI, Handsontable, and AG Grid' },
-      { id: 'backend', title: 'Backend and cloud', detail: 'Node.js, Express, Django, PostgreSQL, REST APIs, Amazon SP-API, AWS Lambda, SQS, ECS, CloudWatch, and Docker' },
-      { id: 'testing', title: 'Testing and tools', detail: 'Vitest, Jest, React Testing Library, MSW, Storybook, and Sentry' },
+      { id: 'frontend', title: 'Frontend', detail: 'React, TypeScript, JavaScript, Frontend Architecture, Web Performance Optimization, React Native, Vue.js, Redux Toolkit, Redux, React Query, React Router, Chakra UI, Handsontable, AG Grid, HTML, CSS, styled-components.' },
+      { id: 'backend', title: 'Backend and cloud', detail: 'Node.js, Express, Django, PostgreSQL, REST APIs, Amazon SP-API, AWS Lambda, Amazon SQS, Amazon ECS, CloudWatch, Docker.' },
+      { id: 'testing', title: 'Testing and tools', detail: 'Vitest, Jest, React Testing Library, MSW, Storybook, Sentry, Claude Code, Codex, PostHog.' },
     ],
-    details: {
-      flieber: [
-        'Led frontend architecture decisions during the product rebuild, defining domain models, API contracts, and state management.',
-        'Built demand forecasting workflows and spreadsheet-style interfaces with Handsontable and AG Grid. Used React Profiler to diagnose and improve grid rendering.',
-        'Developed React and Django features for creating Amazon shipments from replenishment plans. Added retries, recovery, and tests for the Amazon SP-API integration.',
-        'Built shared React components with Storybook and tested key workflows with Vitest, React Testing Library, and MSW.',
-      ],
-      draft: [
-        'Built multistep signup forms for clients, agencies, and writers, and developed Node.js and Express APIs backed by PostgreSQL.',
-        'Built reusable Vue.js components and documented them in Storybook.',
-      ],
-      cornershop: [
-        'Built a React back-office application with backend and operations partners, from requirements through implementation.',
-        'Contributed components and documentation to the internal UI library and wrote tests for critical workflows.',
-      ],
-      appen: [
-        'Built onboarding and project listing features that helped users find and apply for paid opportunities.',
-        'Contributed React components to Appen’s design system and added unit and integration tests.',
-      ],
-      coopersystem: [
-        'Delivered web and mobile projects with React and React Native, contributed to frontend architecture, and mentored junior developers.',
-      ],
-    },
+    experience: [
+      {
+        id: 'flieber',
+        name: 'Flieber, Inc',
+        role: 'Senior Software Engineer, Full-stack',
+        start: '2023-01',
+        end: '2026-11',
+        details: [
+          'Led key frontend architecture and technology decisions for a product rebuild, shaping domain models, API contracts, and state management; the platform reached production in approximately three months.',
+          'Built forecasting workflows and spreadsheet-style interfaces using Handsontable and AG Grid, including manual adjustments, bulk changes, and validated uploads.',
+          'Used React Profiler to diagnose slow data grid interactions and optimized row and cell rendering with memoization; customers and the team noticed the improvement.',
+          'Took ownership of Push to Amazon after its initial beta, building React and Django functionality that let customers create Amazon shipments from replenishment plans.',
+          'Improved Amazon SP-API reliability with operation state, rate-limit-aware retries, recovery behavior, and tests; investigated issues using Sentry and CloudWatch.',
+          'Built shared React and Chakra UI components with Storybook, and tested components and critical flows with Vitest, React Testing Library, and MSW.',
+          'Contributed to AI-powered chat experiences that let customers interact with Flieber data, working across frontend and backend.',
+        ],
+      },
+      {
+        id: 'draft',
+        name: 'Draft',
+        role: 'Software Engineer, Full-stack',
+        start: '2022-05',
+        end: '2022-10',
+        details: [
+          'Developed redesigned signup flows for clients, agencies, and writers, including multi-step forms and validation.',
+          'Developed and refactored backend APIs using Node.js and Express with PostgreSQL.',
+          'Built reusable Vue.js components and documented them with Storybook.',
+        ],
+      },
+      {
+        id: 'uber',
+        name: 'Uber',
+        role: 'Software Engineer, Frontend',
+        start: '2021-04',
+        end: '2022-05',
+        details: [
+          'As the inventory squad’s sole frontend engineer, built a React back-office application from scratch with backend and operations partners, from requirements through implementation.',
+          'Contributed components, fixes, and Storybook documentation to an internal library used by more than 10 squads.',
+          'Implemented unit and integration tests for critical flows using Jest, React Testing Library, and MSW.',
+        ],
+      },
+      {
+        id: 'appen',
+        name: 'Appen',
+        role: 'Software Engineer, Frontend',
+        start: '2020-07',
+        end: '2021-04',
+        details: [
+          'Developed user onboarding and most of a project listing interface, enabling users to find and apply for paid projects through filters, pagination, and descriptive cards.',
+          'Contributed to a company-wide design system and component library.',
+          'Built production features with React, TypeScript, Redux, Redux-Saga, and styled-components; reviewed code and added unit and integration tests.',
+        ],
+      },
+      {
+        id: 'coopersystem',
+        name: 'Coopersystem',
+        role: 'Software Engineer, Frontend & Mobile',
+        start: '2018-10',
+        end: '2020-06',
+        details: [
+          'Developed web and cross-platform mobile solutions with React and React Native across client projects; progressed from junior to mid-level and contributed to frontend architecture, project setup, and mentoring junior developers.',
+        ],
+      },
+    ],
     education: [
-      'IESB · Technologist degree in Systems Analysis and Development, 2020–2022',
-      'University of Brasília · Software Engineering coursework, 2017–2019',
+      'IESB — Technologist Degree in Systems Analysis and Development, 2020–2022',
+      'University of Brasília — Software Engineering coursework, 2017–2019 (not completed)',
     ],
-    languages: 'Portuguese · Native / English · C1 (advanced)',
+    languages: 'Portuguese — Native | English — C1 (Advanced)',
   },
 };
 
@@ -117,38 +158,79 @@ const ptBR: typeof en = {
   resume: {
     location: 'Brasília, Brasil',
     skills: [
-      { id: 'frontend', title: 'Frontend', detail: 'React, TypeScript, JavaScript, React Native, Vue.js, Redux Toolkit, React Query, Chakra UI, Handsontable e AG Grid' },
-      { id: 'backend', title: 'Backend e nuvem', detail: 'Node.js, Express, Django, PostgreSQL, APIs REST, Amazon SP-API, AWS Lambda, SQS, ECS, CloudWatch e Docker' },
-      { id: 'testing', title: 'Testes e ferramentas', detail: 'Vitest, Jest, React Testing Library, MSW, Storybook e Sentry' },
+      { id: 'frontend', title: 'Frontend', detail: 'React, TypeScript, JavaScript, Arquitetura Frontend, Otimização de Performance Web, React Native, Vue.js, Redux Toolkit, Redux, React Query, React Router, Chakra UI, Handsontable, AG Grid, HTML, CSS, styled-components.' },
+      { id: 'backend', title: 'Backend e nuvem', detail: 'Node.js, Express, Django, PostgreSQL, REST APIs, Amazon SP-API, AWS Lambda, Amazon SQS, Amazon ECS, CloudWatch, Docker.' },
+      { id: 'testing', title: 'Testes e ferramentas', detail: 'Vitest, Jest, React Testing Library, MSW, Storybook, Sentry, Claude Code, Codex, PostHog.' },
     ],
-    details: {
-      flieber: [
-        'Liderei decisões de arquitetura frontend durante a reconstrução do produto, definindo modelos de domínio, contratos de API e gerenciamento de estado.',
-        'Desenvolvi fluxos de previsão de demanda e interfaces semelhantes a planilhas com Handsontable e AG Grid. Usei o React Profiler para diagnosticar e melhorar a renderização das tabelas.',
-        'Desenvolvi funcionalidades em React e Django para criar remessas à Amazon a partir de planos de reposição. Implementei novas tentativas, recuperação e testes para a integração com a Amazon SP-API.',
-        'Desenvolvi componentes React compartilhados com Storybook e testei fluxos importantes com Vitest, React Testing Library e MSW.',
-      ],
-      draft: [
-        'Implementei formulários de cadastro em várias etapas para clientes, agências e redatores. Desenvolvi APIs em Node.js e Express com PostgreSQL.',
-        'Criei componentes reutilizáveis em Vue.js e os documentei no Storybook.',
-      ],
-      cornershop: [
-        'Desenvolvi uma aplicação administrativa em React com as equipes de backend e operações, dos requisitos à implementação.',
-        'Contribuí com componentes e documentação para a biblioteca interna e escrevi testes para fluxos críticos.',
-      ],
-      appen: [
-        'Desenvolvi o onboarding e a listagem de projetos para facilitar a busca e a candidatura a oportunidades remuneradas.',
-        'Contribuí com componentes React para o design system da Appen e adicionei testes unitários e de integração.',
-      ],
-      coopersystem: [
-        'Desenvolvi projetos web e mobile com React e React Native, contribuí com a arquitetura frontend e orientei desenvolvedores juniores.',
-      ],
-    },
+    experience: [
+      {
+        id: 'flieber',
+        name: 'Flieber, Inc',
+        role: 'Engenheiro de Software Sênior, Full Stack',
+        start: '2023-01',
+        end: '2026-11',
+        details: [
+          'Liderou decisões de arquitetura frontend e tecnologia na reconstrução do produto, definindo modelos de domínio, contratos de API e gerenciamento de estado; a plataforma entrou em produção em aproximadamente três meses.',
+          'Desenvolveu fluxos de previsão de demanda e interfaces semelhantes a planilhas com Handsontable e AG Grid, incluindo ajustes manuais, alterações em massa e envio de arquivos com validação.',
+          'Utilizou o React Profiler para diagnosticar lentidão em tabelas de dados e otimizou a renderização de linhas e células com memoização; clientes e equipe perceberam a melhora.',
+          'Assumiu a evolução do fluxo Push to Amazon após a versão beta inicial, desenvolvendo funcionalidades com React e Django que permitem criar remessas para a Amazon a partir de planos de reposição.',
+          'Melhorou a confiabilidade da integração com a Amazon SP-API por meio de controle de estado, novas tentativas que respeitam limites da API, mecanismos de recuperação e testes; investigou problemas com Sentry e CloudWatch.',
+          'Desenvolveu componentes compartilhados com React e Chakra UI e os documentou no Storybook; testou componentes e fluxos críticos com Vitest, React Testing Library e MSW.',
+          'Contribuiu para experiências de chat com IA que permitem aos clientes interagir com dados da Flieber, atuando no frontend e no backend.',
+        ],
+      },
+      {
+        id: 'draft',
+        name: 'Draft',
+        role: 'Engenheiro de Software, Full Stack',
+        start: '2022-05',
+        end: '2022-10',
+        details: [
+          'Desenvolveu novos fluxos de cadastro para clientes, agências e redatores, incluindo formulários em várias etapas e validações.',
+          'Desenvolveu e refatorou APIs de backend com Node.js, Express e PostgreSQL.',
+          'Desenvolveu componentes reutilizáveis em Vue.js e os documentou no Storybook.',
+        ],
+      },
+      {
+        id: 'uber',
+        name: 'Uber',
+        role: 'Engenheiro de Software, Frontend',
+        start: '2021-04',
+        end: '2022-05',
+        details: [
+          'Como único engenheiro frontend da equipe de inventário, desenvolveu do zero uma aplicação administrativa em React, em parceria com as equipes de backend e operações, dos requisitos à implementação.',
+          'Contribuiu com componentes, correções e documentação no Storybook para uma biblioteca interna utilizada por mais de 10 equipes.',
+          'Implementou testes unitários e de integração para fluxos críticos com Jest, React Testing Library e MSW.',
+        ],
+      },
+      {
+        id: 'appen',
+        name: 'Appen',
+        role: 'Engenheiro de Software, Frontend',
+        start: '2020-07',
+        end: '2021-04',
+        details: [
+          'Desenvolveu o fluxo de onboarding e a maior parte da listagem de projetos, permitindo que usuários encontrem oportunidades remuneradas e se candidatem por meio de filtros, paginação e cards descritivos.',
+          'Contribuiu para um design system e uma biblioteca de componentes usados em toda a empresa.',
+          'Desenvolveu funcionalidades em produção com React, TypeScript, Redux, Redux-Saga e styled-components; revisou código e adicionou testes unitários e de integração.',
+        ],
+      },
+      {
+        id: 'coopersystem',
+        name: 'Coopersystem',
+        role: 'Engenheiro de Software, Frontend e Mobile',
+        start: '2018-10',
+        end: '2020-06',
+        details: [
+          'Desenvolveu soluções web e mobile multiplataforma com React e React Native para projetos de clientes; evoluiu de júnior para pleno e contribuiu para a arquitetura frontend, configuração de projetos e mentoria de desenvolvedores juniores.',
+        ],
+      },
+    ],
     education: [
-      'IESB · Tecnólogo em Análise e Desenvolvimento de Sistemas, 2020–2022',
-      'Universidade de Brasília · Curso de Engenharia de Software, 2017–2019 (não concluído)',
+      'IESB — Tecnólogo em Análise e Desenvolvimento de Sistemas, 2020–2022',
+      'Universidade de Brasília — Engenharia de Software, 2017–2019 (não concluído)',
     ],
-    languages: 'Português · Nativo / Inglês · C1 (avançado)',
+    languages: 'Português — Nativo | Inglês — C1 (Avançado)',
   },
 };
 

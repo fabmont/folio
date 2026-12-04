@@ -1,5 +1,11 @@
 import Link from 'next/link';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { useTheme } from 'next-themes';
 import { FiMoon, FiSun } from 'react-icons/fi';
 import {
@@ -17,14 +23,25 @@ function ThemeSwitch() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <div role="group" aria-label={t('nav.theme')} className="flex shrink-0 gap-0.5 rounded-full border border-rule p-0.5">
-      {([
-        { value: 'light', label: t('nav.light'), Icon: FiSun },
-        { value: 'dark', label: t('nav.dark'), Icon: FiMoon },
-      ] as const).map(({ value, label, Icon }) => (
-        <button key={value} type="button" aria-label={label} aria-pressed={mounted && resolvedTheme === value}
+    <div
+      role="group"
+      aria-label={t('nav.theme')}
+      className="flex shrink-0 gap-0.5 rounded-full border border-rule p-0.5"
+    >
+      {(
+        [
+          { value: 'light', label: t('nav.light'), Icon: FiSun },
+          { value: 'dark', label: t('nav.dark'), Icon: FiMoon },
+        ] as const
+      ).map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-label={label}
+          aria-pressed={mounted && resolvedTheme === value}
           onClick={() => setTheme(value)}
-          className="grid min-h-6 min-w-6 cursor-pointer place-items-center rounded-full px-2 text-[10px] text-muted hover:text-ink aria-pressed:bg-accent-wash aria-pressed:text-accent-strong">
+          className="grid min-h-6 min-w-6 cursor-pointer place-items-center rounded-full px-2 text-[10px] text-muted hover:text-ink aria-pressed:bg-accent-wash aria-pressed:text-accent-strong"
+        >
           <Icon aria-hidden="true" focusable="false" />
         </button>
       ))}
@@ -110,7 +127,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {t('nav.skip')}
       </a>
       <header className="site-header no-print sticky top-0 z-10 border-b border-rule bg-paper">
-        <div className="folio-wide grid grid-cols-[1fr_auto] items-center gap-x-4 pt-2.5 sm:flex sm:min-h-[4.25rem] sm:justify-between sm:py-2">
+        <div className="folio-wide grid grid-cols-[1fr_auto] items-center gap-x-4 pt-2.5 sm:flex sm:justify-between sm:py-2">
           <Link
             href="/"
             aria-label={t('nav.home')}
