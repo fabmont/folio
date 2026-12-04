@@ -1,6 +1,7 @@
 import Head from 'next/head';
-import { contactEmail, linkedInUrl } from '../components/site-layout';
+import { CareerDates } from '../components/career-history';
 import { getPortfolioContent } from '../content/portfolio';
+import { contactEmail, linkedInUrl } from '../content/site';
 import { usePortfolioTranslation } from '../i18n';
 
 const pdfFiles = {
@@ -10,7 +11,7 @@ const pdfFiles = {
 
 export default function Resume() {
   const { t, language } = usePortfolioTranslation();
-  const { experience, profile, resume, skills } = getPortfolioContent(language);
+  const { experience, profile, resume } = getPortfolioContent(language);
   const fileName = pdfFiles[language];
 
   return (
@@ -49,17 +50,15 @@ export default function Resume() {
           <section data-reading-anchor className="mt-8">
             <h2 className="resume-heading">{t('resume.experience')}</h2>
             <div className="mt-4 space-y-5">
-              {experience.map(({ id, name, role, start, end, startLabel, endLabel }) => (
-                <section key={id} className="resume-job border-t border-rule pt-4">
+              {experience.map((entry) => (
+                <section key={entry.id} className="resume-job border-t border-rule pt-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="font-semibold">{name}</h3>
-                    <p className="text-sm tabular-nums text-muted">
-                      <time dateTime={start}>{startLabel}</time> – <time dateTime={end}>{endLabel}</time>
-                    </p>
+                    <h3 className="font-semibold">{entry.name}</h3>
+                    <CareerDates period={entry} />
                   </div>
-                  <p className="mt-1 text-sm text-body">{role}</p>
+                  <p className="mt-1 text-sm text-body">{entry.role}</p>
                   <ul className="mt-2 list-disc space-y-1 ps-5 text-body marker:text-olive">
-                    {resume.details[id].map((detail) => <li key={detail}>{detail}</li>)}
+                    {resume.details[entry.id].map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
                 </section>
               ))}
@@ -69,7 +68,7 @@ export default function Resume() {
           <section data-reading-anchor className="mt-8 border-t border-rule pt-5">
             <h2 className="resume-heading">{t('resume.skills')}</h2>
             <ul className="mt-2 space-y-2 text-body">
-              {skills.map(({ id, title, detail }) => (
+              {resume.skills.map(({ id, title, detail }) => (
                 <li key={id}><strong className="font-semibold text-ink">{title}</strong> · {detail}</li>
               ))}
             </ul>

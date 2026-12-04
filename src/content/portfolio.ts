@@ -47,6 +47,11 @@ const en = {
   ],
   resume: {
     location: 'Brasília, Brazil',
+    skills: [
+      { id: 'frontend', title: 'Frontend', detail: 'React, TypeScript, JavaScript, React Native, Vue.js, Redux Toolkit, React Query, Chakra UI, Handsontable, and AG Grid' },
+      { id: 'backend', title: 'Backend and cloud', detail: 'Node.js, Express, Django, PostgreSQL, REST APIs, Amazon SP-API, AWS Lambda, SQS, ECS, CloudWatch, and Docker' },
+      { id: 'testing', title: 'Testing and tools', detail: 'Vitest, Jest, React Testing Library, MSW, Storybook, and Sentry' },
+    ],
     details: {
       flieber: [
         'Led frontend architecture decisions during the product rebuild, defining domain models, API contracts, and state management.',
@@ -111,6 +116,11 @@ const ptBR: typeof en = {
   ],
   resume: {
     location: 'Brasília, Brasil',
+    skills: [
+      { id: 'frontend', title: 'Frontend', detail: 'React, TypeScript, JavaScript, React Native, Vue.js, Redux Toolkit, React Query, Chakra UI, Handsontable e AG Grid' },
+      { id: 'backend', title: 'Backend e nuvem', detail: 'Node.js, Express, Django, PostgreSQL, APIs REST, Amazon SP-API, AWS Lambda, SQS, ECS, CloudWatch e Docker' },
+      { id: 'testing', title: 'Testes e ferramentas', detail: 'Vitest, Jest, React Testing Library, MSW, Storybook e Sentry' },
+    ],
     details: {
       flieber: [
         'Liderei decisões de arquitetura frontend durante a reconstrução do produto, definindo modelos de domínio, contratos de API e gerenciamento de estado.',

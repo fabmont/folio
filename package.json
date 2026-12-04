@@ -13,14 +13,14 @@
     "node": ">=22.0.0"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
     "i18next": "^27.2.11",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "^18.0.3",
     "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

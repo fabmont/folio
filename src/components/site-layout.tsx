@@ -1,14 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { usePortfolioTranslation, type Language } from '../i18n';
-
-export const linkedInUrl = 'https://www.linkedin.com/in/fabmont/';
-export const contactEmail = 'fabriciosantos47@gmail.com';
-
-const languageOptions = [
-  { code: 'en', label: 'English', shortLabel: 'EN' },
-  { code: 'pt-BR', label: 'Português', shortLabel: 'PT' },
-] as const;
+import { contactEmail, linkedInUrl } from '../content/site';
+import { languageOptions, usePortfolioTranslation, type Language } from '../i18n';
 
 export function LanguageSwitch() {
   const { t, i18n, language } = usePortfolioTranslation();
@@ -29,8 +22,13 @@ export function LanguageSwitch() {
 
     const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
     const readingLine = headerBottom + Math.min(100, window.innerHeight / 8);
-    const element = Array.from(document.querySelectorAll<HTMLElement>('[data-reading-anchor]'))
-      .find((section) => section.getBoundingClientRect().bottom > readingLine);
+    const openNote = document.querySelector<HTMLElement>('[data-open-project-note]');
+    const noteBounds = openNote?.getBoundingClientRect();
+    const noteIsVisible = noteBounds && noteBounds.bottom > headerBottom && noteBounds.top < window.innerHeight;
+    const element = noteIsVisible
+      ? openNote
+      : Array.from(document.querySelectorAll<HTMLElement>('[data-reading-anchor]'))
+        .find((section) => section.getBoundingClientRect().bottom > readingLine);
     anchor.current = element ? { element, top: element.getBoundingClientRect().top } : null;
     void i18n.changeLanguage(next);
   }
@@ -72,7 +70,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="col-start-2 row-start-1 sm:order-last">
             <LanguageSwitch />
           </div>
-          <nav className="col-span-2 flex flex-wrap items-center justify-between gap-x-2 text-sm text-body sm:justify-center sm:gap-x-6">
+          <nav className="col-span-2 flex flex-wrap items-center justify-between gap-x-1 text-sm text-body min-[360px]:gap-x-2 sm:justify-center sm:gap-x-6">
             <Link className="nav-link" href="/#work">{t('nav.work')}</Link>
             <Link className="nav-link" href="/#career">{t('nav.career')}</Link>
             <Link className="nav-link" href="/blog">{t('nav.blog')}</Link>

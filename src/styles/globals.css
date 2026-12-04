@@ -114,6 +114,7 @@
     font-size: clamp(3rem, 7.5vw, 5.25rem);
     line-height: 0.98;
     letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   .resume-heading,

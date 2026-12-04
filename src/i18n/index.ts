@@ -5,6 +5,17 @@ import { resources } from './resources';
 export type Language = keyof typeof resources;
 
 export const defaultLanguage: Language = 'en';
+const languageLabels = {
+  en: { label: 'English', shortLabel: 'EN' },
+  'pt-BR': { label: 'Português', shortLabel: 'PT' },
+} satisfies Record<Language, { label: string; shortLabel: string }>;
+
+function isLanguage(code: string): code is Language {
+  return Object.hasOwn(resources, code);
+}
+
+const supportedLanguages = Object.keys(languageLabels).filter(isLanguage);
+export const languageOptions = supportedLanguages.map((code) => ({ code, ...languageLabels[code] }));
 
 export function createPortfolioI18n() {
   const instance = createInstance();
@@ -12,7 +23,7 @@ export function createPortfolioI18n() {
     resources,
     lng: defaultLanguage,
     fallbackLng: defaultLanguage,
-    supportedLngs: Object.keys(resources),
+    supportedLngs: supportedLanguages,
     load: 'currentOnly',
     initAsync: false,
     interpolation: { escapeValue: false },
@@ -23,6 +34,7 @@ export function createPortfolioI18n() {
 
 export function usePortfolioTranslation() {
   const translation = useTranslation();
-  const language: Language = translation.i18n.language === 'pt-BR' ? 'pt-BR' : 'en';
+  const active = translation.i18n.language;
+  const language = isLanguage(active) ? active : defaultLanguage;
   return { ...translation, language };
 }

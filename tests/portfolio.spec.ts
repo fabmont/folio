@@ -50,6 +50,8 @@ test('reads an existing Markdown post while keeping the selected site language',
   await page.getByRole('link', { name: 'Introducing my blog page' }).click();
   await expect(page).toHaveURL('/blog/introducing-my-blog-page');
   await expect(page.getByRole('heading', { name: 'Hello, world!' })).toBeVisible();
+  await expect(page.getByRole('article').getByText(/I am pretty happy to announce/)).toBeVisible();
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/images\.unsplash\.com\//);
   await expect(page.getByRole('article')).toHaveAttribute('lang', 'en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.getByRole('link', { name: 'Todos os textos' })).toBeVisible();
@@ -92,11 +94,18 @@ test('opens work inline on a phone with reduced motion and keeps the reading pos
     const note = await contribution.boundingBox();
     expect(note.y).toBeGreaterThan(row.y + row.height);
 
+    await contribution.evaluate((element) => {
+      window.scrollBy({ top: element.getBoundingClientRect().top - window.innerHeight + 50 });
+    });
+    const beforeSwitch = await contribution.boundingBox();
     // Tap the visible sticky control without Playwright scrolling it into view first.
     const languageButton = await page.getByRole('button', { name: 'Português', exact: true }).boundingBox();
     await page.touchscreen.tap(languageButton.x + languageButton.width / 2, languageButton.y + languageButton.height / 2);
     await expect(page).toHaveURL('/#work');
-    await expect(page.getByText(/Liderei decisões de arquitetura frontend na reconstrução/)).toBeInViewport();
+    const translatedNote = page.getByText(/Liderei decisões de arquitetura frontend na reconstrução/);
+    await expect(translatedNote).toBeInViewport();
+    const afterSwitch = await translatedNote.boundingBox();
+    expect(Math.abs(afterSwitch.y - beforeSwitch.y)).toBeLessThanOrEqual(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   } finally {
     await page.close();

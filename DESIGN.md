@@ -1,78 +1,60 @@
 ---
 name: Fabrício Monteiro Portfolio
-description: Shared design foundations extracted from the Framer homepage prototype.
+description: Shared styling for the portfolio homepage, writing, and résumé.
 colors:
-  page-background: "#F4F2ED"
-  card-surface: "#FFFFFF"
-  dark-surface: "#111111"
-  primary-button: "#0B0B0B"
-  primary-text: "#111111"
-  body-text: "#45453F"
-  text-on-dark: "#F5F3EE"
+  paper: "#F4F2ED"
+  white: "#FFFFFF"
+  ink: "#111111"
+  body: "#45453F"
+  muted: "#625F56"
+  rule: "#D4D1C7"
+  olive: "#42562D"
+  olive-wash: "#E7EADB"
+  focus: "#506E2A"
   accent-on-dark: "#A9D967"
-  recent-role-marker: "#506E2A"
-  timeline-rule: "#D4D1C7"
 typography:
-  intro-heading:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "46px"
-    fontWeight: 700
-    lineHeight: 1.06
-    letterSpacing: "-0.04em"
-  timeline-company:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "15px"
-    fontWeight: 600
-    lineHeight: 1.44
-  timeline-role:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "12px"
-    fontWeight: 400
-    lineHeight: 1.44
-  timeline-date:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "11px"
-    fontWeight: 400
-    lineHeight: 1.44
-  timeline-heading:
+  name:
     fontFamily: "Instrument Serif, Georgia, serif"
-    fontSize: "24px"
-    fontWeight: 400
-  bio-body:
+    fontSize: "clamp(2.75rem, 8vw, 5.75rem)"
+    lineHeight: 0.9
+    letterSpacing: "-0.035em"
+  page-title:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "clamp(3rem, 7.5vw, 5.25rem)"
+    lineHeight: 0.98
+  section-title:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "clamp(2.5rem, 5vw, 3.625rem)"
+    lineHeight: 1
+  article-heading:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "2rem"
+  article-body:
     fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.55
+    fontSize: "1.125rem"
+    lineHeight: 1.7
+  body:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "1rem"
+  metadata:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "0.875rem"
 rounded:
-  card: "10px"
   media: "12px"
-  portrait: "14px"
+  portrait: "16px"
   pill: "999px"
 spacing:
-  compact: "8px"
-  grouped: "12px"
-  comfortable: "16px"
   phone-gutter: "20px"
-  section-gutter: "28px"
-components:
-  career-link:
-    backgroundColor: "{colors.primary-button}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.pill}"
-    padding: "0px 22px"
-    height: "46px"
-  skills-card:
-    backgroundColor: "{colors.card-surface}"
-    rounded: "{rounded.card}"
-    padding: "22px"
+  reading-width: "40rem"
+  wide-width: "60rem"
 ---
 
 # Design
 
 <!-- impeccable:design-map -->
 Name: Fabrício Monteiro Portfolio
-Colors: page-background #F4F2ED, card-surface #FFFFFF, dark-surface #111111, primary-button #0B0B0B, primary-text #111111, body-text #45453F, text-on-dark #F5F3EE, accent-on-dark #A9D967, recent-role-marker #506E2A, timeline-rule #D4D1C7
-Fonts: Inter (intro-heading, timeline-company, timeline-role, timeline-date); Instrument Serif (timeline-heading); Instrument Sans (bio-body)
-Spacing: compact 8px, grouped 12px, comfortable 16px, phone-gutter 20px, section-gutter 28px
-Radius: card 10px, media 12px, portrait 14px, pill 999px
-Full: .impeccable/design-full.md (read a section when you need its detail)
+Colors: warm paper and ink for reading, olive for interaction, white for the résumé, and ink with a light accent for contact.
+Fonts: Instrument Serif for display and section headings, Instrument Sans for body text, navigation, and dates.
+Layout: 20 px side gutters, a 40 rem reading column, and a 60 rem frame for navigation and selected work.
+Motion: One project contribution at a time. Open beside the list from 800 px and inline on narrower screens. Reveal the same content immediately with reduced motion.
+Full: .impeccable/design-full.md (archived Framer prototype reference).

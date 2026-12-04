@@ -6,9 +6,9 @@ export default defineConfig({
   testDir: './tests',
   use: { baseURL },
   webServer: {
-    command: 'yarn dev --hostname 127.0.0.1 --port 3040',
+    command: 'yarn build && yarn start --hostname 127.0.0.1 --port 3040',
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });

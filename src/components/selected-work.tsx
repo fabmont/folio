@@ -49,7 +49,7 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
                 inert={!isOpen}
                 className="project-detail"
               >
-                <div className="project-detail-inner">
+                <div data-open-project-note={isOpen ? '' : undefined} className="project-detail-inner">
                   <div className="rounded-xl bg-olive-wash p-5 sm:p-7">
                     <p className="text-sm font-semibold text-olive">{t('home.contribution')}</p>
                     <p className="mt-3 text-lg leading-relaxed text-ink">{project.note}</p>
