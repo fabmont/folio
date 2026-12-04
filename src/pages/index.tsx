@@ -47,12 +47,11 @@ export default function Home() {
           <p>{t('home.personal')}</p>
         </div>
       </section>
-      <SelectedWork projects={projects} />
 
       <section
         id="career"
         data-reading-anchor
-        className="folio-reading mt-16 sm:mt-22"
+        className="folio-reading border-t border-rule pt-8"
       >
         <h2 className="folio-section-title">{t('home.career')}</h2>
         <CareerHistory experience={experience} />
